@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@100..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", serif;
+  --font-heading: "Playfair Display", serif;
+  --font-body: "Inter", sans-serif;
+
+  /* Color Roles — richer gold #C68B2C */
+  --color-primary: #3B1F14;
+  --color-accent: #C68B2C;
+  --color-background: #F5E6D3;
+  --color-surface: #FFF8F0;
+  --color-text-primary: #2A1A14;
+  --color-text-secondary: #5C3A2E;
+
+  /* Standardized Transitions */
+  --transition-standard: 200ms ease;
+}
+
+@layer base {
+  body {
+    @apply font-body text-text-primary antialiased;
+    background: linear-gradient(180deg, #f6e8d7 0%, #f1e1cd 100%);
+    background-attachment: fixed;
+    transition: background-color var(--transition-standard), color var(--transition-standard);
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-[1280px] mx-auto px-10;
+  }
+}
+
+@layer utilities {
+  .premium-shadow {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  }
+
+  .premium-shadow-hover {
+    @apply transition-shadow duration-200;
+  }
+
+  .premium-shadow-hover:hover {
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+  }
+
+  .paper-texture {
+    position: relative;
+  }
+
+  .paper-texture::before {
+    content: "";
+    @apply absolute inset-0 pointer-events-none opacity-[0.03];
+    background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+    z-index: 0;
+  }
+
+  /* Softer scalloped edge — lighter, thinner */
+  .scalloped-edge {
+    background-image: radial-gradient(circle at 10px -5px, transparent 12px, rgba(59, 31, 20, 0.25) 13px);
+    background-size: 20px 20px;
+    height: 6px;
+    width: 100%;
+  }
+
+  /* Product glow halo */
+  .product-glow {
+    position: relative;
+  }
+
+  .product-glow::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    height: 80%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(217, 164, 65, 0.12) 0%, rgba(255, 255, 255, 0.3) 30%, transparent 70%);
+    z-index: 0;
+    pointer-events: none;
+    filter: blur(40px);
+  }
+
+  /* Product stage — radial gradient "spotlight" */
+  .product-stage {
+    background: radial-gradient(circle at center, #f3e2cf 0%, #ead7c2 100%);
+    border-radius: 24px;
+  }
+
+  /* Stronger grounding shadow for products */
+  .product-shadow {
+    filter: drop-shadow(0 40px 60px rgba(0, 0, 0, 0.15));
+  }
+
+  /* Subtle gold divider — luxury signature detail */
+  .gold-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(198, 139, 44, 0.25), transparent);
+  }
+
+  /* Celestial dots pattern — brand personality */
+  .celestial-dots {
+    position: relative;
+  }
+
+  .celestial-dots::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    background-image: radial-gradient(circle, #C68B2C 1px, transparent 1px);
+    background-size: 32px 32px;
+    z-index: 0;
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.hero-floating {
+  animation: float 4s ease-in-out infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
